@@ -111,11 +111,11 @@ class Command(BaseCommand):
             employee=employees["EMP-001"],
             returned_at=co4_ret,
             defaults={
-                "checked_out_at": now - timezone.timedelta(days=25),
                 "due_at": co4_due,
                 "condition_note": "Aerial mapping completed cleanly"
             }
         )
+        CheckOut.objects.filter(pk=co4.pk).update(checked_out_at=now - timezone.timedelta(days=25))
 
         # CheckOut 5: Returned On Time #2 (SEN-002 to EMP-002)
         co5_due = now - timezone.timedelta(days=10)
@@ -125,11 +125,11 @@ class Command(BaseCommand):
             employee=employees["EMP-002"],
             returned_at=co5_ret,
             defaults={
-                "checked_out_at": now - timezone.timedelta(days=20),
                 "due_at": co5_due,
                 "condition_note": "Sensor sent to maintenance afterwards"
             }
         )
+        CheckOut.objects.filter(pk=co5.pk).update(checked_out_at=now - timezone.timedelta(days=20))
 
         # CheckOut 6: Returned Late #1 (VEH-001 to EMP-003)
         co6_due = now - timezone.timedelta(days=8)
@@ -139,10 +139,10 @@ class Command(BaseCommand):
             employee=employees["EMP-003"],
             returned_at=co6_ret,
             defaults={
-                "checked_out_at": now - timezone.timedelta(days=20),
                 "due_at": co6_due,
                 "condition_note": "Vehicle returned late due to severe weather delay"
             }
         )
+        CheckOut.objects.filter(pk=co6.pk).update(checked_out_at=now - timezone.timedelta(days=20))
 
         self.stdout.write(self.style.SUCCESS('Successfully seeded database with assets, employees, checkouts, and admin token!'))
