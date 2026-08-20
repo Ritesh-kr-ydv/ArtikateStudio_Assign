@@ -1,7 +1,9 @@
 import os
 from pathlib import Path
+import dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+dotenv.load_dotenv(BASE_DIR / '.env')
 
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-field-asset-checkout-service-key-2026')
 
