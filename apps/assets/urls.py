@@ -1,7 +1,8 @@
 from django.urls import path
+from apps.assets.views.health import HealthCheckView
 
 app_name = 'assets'
 
 urlpatterns = [
-    # Endpoints will be added in subsequent steps
+    path('health/', HealthCheckView.as_view(), name='health-check'),
 ]
